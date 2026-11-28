@@ -16,8 +16,8 @@ const info = [
       </svg>
     ),
     label: 'Email',
-    value: 'klintinspiresafrica@gmail.com',
-    href: 'mailto:klintinspiresafrica@gmail.com',
+    value: 'info@klintinspiresafrica.com',
+    href: 'mailto:info@klintinspiresafrica.com',
   },
   {
     icon: (
