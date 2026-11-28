@@ -15,7 +15,7 @@ const getInvolvedLinks = [
 
 const contactLinks = [
   { label: 'Phone', href: 'tel:+233544411364' },
-  { label: 'Email', href: 'mailto:klintinspiresafrica@gmail.com' },
+  { label: 'Email', href: 'mailto:info@klintinspiresafrica.com' },
   { label: 'Location', to: '/contact' },
 ]
 
