@@ -14,15 +14,16 @@ export default function GetInvolved() {
 
   // Scroll to volunteer section when hash changes
   useEffect(() => {
+    // Scroll to volunteer section only when hash is #volunteer
     const handleScroll = () => {
-      const volunteerSection = document.getElementById('volunteer')
-      if (volunteerSection) {
-        // Offset for navbar (24px) + smooth scroll
-        volunteerSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (location.hash === '#volunteer') {
+        const volunteerSection = document.getElementById('volunteer')
+        if (volunteerSection) {
+          volunteerSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
       }
+      // If hash is #donate, let native browser scroll handle it
     }
-
-    // Run after a short delay to allow route transition
     const timer = setTimeout(handleScroll, 100)
     return () => clearTimeout(timer)
   }, [location.pathname + location.hash])
