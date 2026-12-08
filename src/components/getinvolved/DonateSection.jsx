@@ -63,9 +63,9 @@ const methods = [
     network: 'Bank Transfer',
     color: 'from-brand-navy to-slate-700',
     details: [
-      { label: 'Bank', value: 'GCB' },
-      { label: 'Account Name', value: 'Klint Inspires Africa Foundation' },
-      { label: 'Account No.', value: '0000000000' },
+      { label: 'Bank', value: 'Standard Chartered' },
+      { label: 'Account Name', value: 'CLINTON OSEI ADDO' },
+      { label: 'Account No.', value: '0151242729300' },
     ],
   },
 ]
