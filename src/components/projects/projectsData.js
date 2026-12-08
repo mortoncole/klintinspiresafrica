@@ -4,17 +4,17 @@ export const projects = [
   // ─── FEATURED ───────────────────────────────────────────────────────
   {
     id: 10,
-    title: 'African Young Leaders Summit',
-    category: 'Summit',
+    title: 'Streetmas 3.0 Outreach',
+    category: 'Outreach',
     description:
-      'The inaugural African Young Leaders Summit held at St. Thomas Social Center in Obuasi on August 22, 2026: "The Future is Now: Developing Africa\'s Next Generation of Leaders and Policymakers." A historic gathering bringing together youth, prominent keynote speakers, government officials, and changemakers to inspire and empower the next generation of African leaders.',
-    image: '/main flyer.png',
-    fallback: 'from-blue-600 to-blue-950',
-    impact: 'Massive Youth Turnout',
+      'Food donation and gift outreach to street-connected youth in Cape Coast and Takoradi, December 2026 - feeding 500 beneficiaries during the festive season.',
+    image: '/projects/streetmas3.jpg',
+    fallback: 'from-gray-600 to-gray-900',
+    impact: '500+ Beneficiaries',
     year: '2026',
-    date: 'August 22, 2026',
+    date: 'December 26, 2026',
     featured: true,
-    upcoming: false,
+    upcoming: true,
     activities: [
       'Keynote speeches from national and international leaders',
       'Youth empowerment and policy dialogue',
