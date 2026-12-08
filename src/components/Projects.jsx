@@ -8,6 +8,15 @@ const projects = [
     image: '/projects/streetmas2.jpg',
     fallback: 'from-gray-700 to-gray-900',
   },
+
+  // Streetmas 3.0 - upcoming December 2026 edition
+  {
+    id: 11,
+    title: 'Streetmas 3.0 Outreach',
+    description: 'Food donation and gift outreach to street-connected youth in Cape Coast and Takoradi, December 2026 - feeding 500 beneficiaries during the festive season.',
+    image: '/projects/streetmas3.jpg',
+    fallback: 'from-gray-700 to-gray-900',
+  },
   {
     id: 2,
     title: 'Streetmas 1.0 Outreach',

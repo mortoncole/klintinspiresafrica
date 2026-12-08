@@ -17,6 +17,21 @@ export const albums = [
     ],
   },
   {
+    id: 7,
+    title: 'Streetmas 3.0',
+    subtitle: 'Cape Coast & Takoradi 2026',
+    category: 'Streetmas',
+    year: '2026',
+    fallback: 'from-gray-600 to-gray-900',
+    images: [
+      { src: '/gallery/streetmas3/1.jpg', caption: 'Streetmas 3.0 - Cape Coast' },
+      { src: '/gallery/streetmas3/2.jpg', caption: 'Streetmas 3.0 - Takoradi' },
+      { src: '/gallery/streetmas3/3.jpg', caption: 'Feeding Street Children' },
+      { src: '/gallery/streetmas3/4.jpg', caption: 'Food Pack Distribution' },
+      { src: '/gallery/streetmas3/5.jpg', caption: 'Community Volunteers' },
+    ],
+  },
+  {
     id: 2,
     title: 'Streetmas 1.0',
     subtitle: 'Sharing Love in the streets of Kumasi, 2024',
