@@ -22,7 +22,7 @@ export default function GetInvolved() {
       <DonateSection />
 
       {/* Volunteer section */}
-      <section id="volunteer" className="bg-gray-50 py-20 px-4 scroll-mt-24">
+      <section id="volunteer" className="bg-gray-50 py-20 px-4 scroll-mt-24 md:mt-24">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-0.5 bg-brand-orange rounded-full" />
