@@ -17,10 +17,13 @@ export default function GetInvolved() {
     // Scroll to volunteer section only when hash is #volunteer
     const handleScroll = () => {
       if (location.hash === '#volunteer') {
-        const donateSection = document.getElementById('donate')
+        const volunteerSection = document.getElementById('volunteer')
         if (volunteerSection) {
           volunteerSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
+      }
+      if (location.hash === '#donate') {
+        const donateSection = document.getElementById('donate')
         if (donateSection) {
           donateSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
