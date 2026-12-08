@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Navbar from '../components/Navbar'
 import GetInvolvedHero from '../components/getinvolved/GetInvolvedHero'
@@ -7,8 +7,26 @@ import VolunteerForm from '../components/getinvolved/VolunteerForm'
 import PartnerSection from '../components/getinvolved/PartnerSection'
 import SpreadSection from '../components/getinvolved/SpreadSection'
 import Footer from '../components/Footer'
+import { useEffect } from 'react'
 
 export default function GetInvolved() {
+  const location = useLocation()
+
+  // Scroll to volunteer section when hash changes
+  useEffect(() => {
+    const handleScroll = () => {
+      const volunteerSection = document.getElementById('volunteer')
+      if (volunteerSection) {
+        // Offset for navbar (24px) + smooth scroll
+        volunteerSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+
+    // Run after a short delay to allow route transition
+    const timer = setTimeout(handleScroll, 100)
+    return () => clearTimeout(timer)
+  }, [location.pathname + location.hash])
+
   return (
     <div className="min-h-screen">
       <SEO
