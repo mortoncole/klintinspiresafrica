@@ -16,7 +16,7 @@ export default function GetInvolved() {
   useEffect(() => {
     // Scroll to volunteer section only when hash is #volunteer
     const handleScroll = () => {
-      if (location.hash === '#volunteer') {
+      if (location.hash === '#donate') {
         const volunteerSection = document.getElementById('volunteer')
         if (volunteerSection) {
           volunteerSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
