@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { STREETMAS, isStreetmasLive } from './streetmasConfig'
+import { STREETMAS, getStreetmasPhase, googleCalendarUrl, icsDataUrl } from './streetmasConfig'
 import useCountdown from './useCountdown'
 
 const journey = [
@@ -42,7 +42,9 @@ export default function StreetmasSpotlight() {
     return () => window.removeEventListener('keydown', onKey)
   }, [lightbox])
 
-  if (!isStreetmasLive(cd.now)) return null
+  const phase = getStreetmasPhase(cd.now)
+  if (phase === 'over') return null
+  const thanks = phase === 'thanks'
 
   const waHref = `https://wa.me/?text=${encodeURIComponent(`${STREETMAS.shareText} ${STREETMAS.url}`)}`
 
@@ -84,7 +86,7 @@ export default function StreetmasSpotlight() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-orange" />
               </span>
               <span className="text-xs font-bold uppercase tracking-widest">
-                {cd.done ? 'Happening now' : 'Coming this Christmas'}
+                {phase === 'upcoming' ? 'Coming this Christmas' : phase === 'live' ? 'Happening now' : 'Thank you, Ghana'}
               </span>
             </div>
 
@@ -98,7 +100,15 @@ export default function StreetmasSpotlight() {
 
             {/* Countdown */}
             <div className="mt-10">
-              {cd.done ? (
+              {thanks ? (
+                <div className="max-w-xl">
+                  <p className="text-3xl sm:text-4xl font-black text-brand-orange">Thank you for making Streetmas 3.0 happen! 🎄</p>
+                  <p className="mt-3 text-white/85 text-base sm:text-lg leading-relaxed">
+                    To every donor, volunteer, sponsor and everyone who shared: you took love to the streets of
+                    Cape Coast and Takoradi this Christmas. Photos from the outreach are on their way to the gallery.
+                  </p>
+                </div>
+              ) : phase === 'live' ? (
                 <p className="text-3xl sm:text-4xl font-black text-brand-orange">We're on the streets right now! 🎄</p>
               ) : (
                 <>
@@ -116,16 +126,40 @@ export default function StreetmasSpotlight() {
             {/* Stops */}
             <div className="mt-10 grid sm:grid-cols-2 gap-4 max-w-xl">
               {STREETMAS.stops.map((s) => (
-                <div key={s.city} className="flex items-center gap-4 bg-white/10 border border-white/15 backdrop-blur rounded-2xl p-4 hover:bg-white/15 transition-colors">
-                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white text-brand-navy flex flex-col items-center justify-center leading-none shadow">
-                    <span className="text-[10px] font-bold uppercase text-brand-orange">{s.day}</span>
-                    <span className="text-lg font-black">{s.date.split(' ')[1]}</span>
-                    <span className="text-[10px] font-bold uppercase">Dec</span>
+                <div key={s.city} className="bg-white/10 border border-white/15 backdrop-blur rounded-2xl p-4 hover:bg-white/15 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white text-brand-navy flex flex-col items-center justify-center leading-none shadow">
+                      <span className="text-[10px] font-bold uppercase text-brand-orange">{s.day}</span>
+                      <span className="text-lg font-black">{s.date.split(' ')[1]}</span>
+                      <span className="text-[10px] font-bold uppercase">Dec</span>
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-white/60 font-bold">
+                        {thanks ? '✓ Done' : '📍 Location'}
+                      </p>
+                      <p className="text-xl font-extrabold">{s.city}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-white/60 font-bold">📍 Location</p>
-                    <p className="text-xl font-extrabold">{s.city}</p>
-                  </div>
+                  {phase === 'upcoming' && (
+                    <div className="mt-3 pt-3 border-t border-white/15 flex flex-wrap items-center gap-2">
+                      <span className="w-full text-[10px] font-bold uppercase tracking-widest text-white/60">Add to calendar</span>
+                      <a
+                        href={googleCalendarUrl(s)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-white/15 hover:bg-white hover:text-brand-navy px-3 py-1 text-xs font-bold transition-colors"
+                      >
+                        Google
+                      </a>
+                      <a
+                        href={icsDataUrl(s)}
+                        download={`streetmas3-${s.city.toLowerCase().replace(' ', '-')}.ics`}
+                        className="rounded-full bg-white/15 hover:bg-white hover:text-brand-navy px-3 py-1 text-xs font-bold transition-colors"
+                      >
+                        Apple / Outlook
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -133,8 +167,12 @@ export default function StreetmasSpotlight() {
             {/* Goal */}
             <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-4">
               <div>
-                <p className="text-6xl sm:text-7xl font-black text-brand-orange leading-none">{STREETMAS.goal}</p>
-                <p className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">street-connected children</p>
+                <p className="text-6xl sm:text-7xl font-black text-brand-orange leading-none">
+                  {thanks && STREETMAS.childrenFed ? `${STREETMAS.childrenFed}+` : STREETMAS.goal}
+                </p>
+                <p className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">
+                  {thanks && STREETMAS.childrenFed ? 'children reached' : 'street-connected children'}
+                </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {STREETMAS.gives.map((g) => (
@@ -145,20 +183,53 @@ export default function StreetmasSpotlight() {
               </div>
             </div>
 
+            {/* What your gift does */}
+            {!thanks && (
+              <div className="mt-10">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-3">What your gift does</p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl">
+                  {STREETMAS.giftTiers.map((kids) => (
+                    <Link
+                      key={kids}
+                      to="/get-involved#donate"
+                      className="group rounded-2xl border border-white/20 bg-white/10 backdrop-blur p-4 text-center hover:bg-white hover:text-brand-navy hover:-translate-y-1 transition-all duration-300"
+                    >
+                      <p className="text-2xl font-black text-brand-orange">
+                        GH₵ {(kids * STREETMAS.costPerChild).toLocaleString()}
+                      </p>
+                      <p className="mt-1 text-xs font-bold">
+                        feeds {kids} {kids === 1 ? 'child' : 'children'}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* CTAs */}
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link
-                to="/get-involved#donate"
-                className="px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-black uppercase tracking-wide shadow-xl motion-safe:animate-pulse_cta"
-              >
-                Donate a Meal
-              </Link>
+              {thanks ? (
+                <Link
+                  to="/gallery"
+                  className="px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-black uppercase tracking-wide shadow-xl transition-colors"
+                >
+                  See the Photos
+                </Link>
+              ) : (
+                <Link
+                  to="/get-involved#donate"
+                  className="px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-black uppercase tracking-wide shadow-xl motion-safe:animate-pulse_cta"
+                >
+                  Donate a Meal
+                </Link>
+              )}
               <Link
                 to="/get-involved#volunteer"
                 className="px-8 py-4 rounded-full bg-white text-brand-navy hover:bg-white/90 font-black uppercase tracking-wide shadow-xl transition-colors"
               >
-                Volunteer
+                {thanks ? 'Volunteer Next Time' : 'Volunteer'}
               </Link>
+              {!thanks && (<>
               <a
                 href={waHref}
                 target="_blank"
@@ -177,19 +248,51 @@ export default function StreetmasSpotlight() {
               >
                 {copied ? 'Link copied ✓' : 'Copy link'}
               </button>
+              </>)}
             </div>
 
-            {/* Sponsors */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <span className="bg-brand-orange/90 text-white font-bold rounded-full px-3 py-1 text-xs uppercase tracking-wider">
-                Partnerships & sponsorships
-              </span>
-              {STREETMAS.sponsorPhones.map((p) => (
-                <a key={p} href={`tel:${p}`} className="font-extrabold tracking-wide hover:text-brand-orange transition-colors">
-                  {p}
-                </a>
-              ))}
-            </div>
+            {/* Sponsor contacts */}
+            {!thanks && (
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                <span className="bg-brand-orange/90 text-white font-bold rounded-full px-3 py-1 text-xs uppercase tracking-wider">
+                  Partnerships & sponsorships
+                </span>
+                {STREETMAS.sponsorPhones.map((p) => (
+                  <a key={p} href={`tel:${p}`} className="font-extrabold tracking-wide hover:text-brand-orange transition-colors">
+                    {p}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Confirmed sponsors (hidden until any are listed in streetmasConfig.js) */}
+            {STREETMAS.sponsors.length > 0 && (
+              <div className="mt-8">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-3">
+                  {thanks ? 'Thank you to our sponsors' : 'Proudly supported by'}
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  {STREETMAS.sponsors.map((sp) => {
+                    const inner = sp.logo ? (
+                      <img src={sp.logo} alt={sp.name} className="h-8 w-auto object-contain" />
+                    ) : (
+                      <span className="text-sm font-extrabold">{sp.name}</span>
+                    )
+                    const cls =
+                      'flex items-center rounded-xl border border-white/25 bg-white/90 text-brand-navy px-4 py-2 shadow hover:bg-white transition-colors'
+                    return sp.url ? (
+                      <a key={sp.name} href={sp.url} target="_blank" rel="noopener noreferrer" className={cls} title={sp.name}>
+                        {inner}
+                      </a>
+                    ) : (
+                      <div key={sp.name} className={cls} title={sp.name}>
+                        {inner}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* ── Right: flyer ── */}

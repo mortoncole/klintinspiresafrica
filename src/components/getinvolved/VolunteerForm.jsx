@@ -1,4 +1,11 @@
 import { useState } from 'react'
+import { STREETMAS, isStreetmasLive } from '../streetmas/streetmasConfig'
+
+const STREETMAS_OPTIONS = [
+  ...STREETMAS.stops.map((s) => `${s.city} (${s.date})`),
+  'Both days',
+  'Not this time',
+]
 
 const SKILLS = [
   'Teaching / Mentoring', 'Healthcare', 'Photography / Videography',
@@ -8,10 +15,11 @@ const SKILLS = [
 
 const AVAILABILITY = ['Weekdays', 'Weekends', 'Both', 'Flexible']
 
-const initial = { name: '', phone: '', email: '', location: '', skills: [], availability: '', message: '', agreedToTerms: false }
+const initial = { name: '', phone: '', email: '', location: '', skills: [], availability: '', streetmas: '', message: '', agreedToTerms: false }
 
 export default function VolunteerForm() {
   const [form, setForm] = useState(initial)
+  const showStreetmas = isStreetmasLive()
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
 
@@ -50,7 +58,11 @@ export default function VolunteerForm() {
       const res = await fetch('https://formspree.io/f/mgoqovyv', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...form, skills: form.skills.join(', ') }),
+        body: JSON.stringify((({ streetmas, ...rest }) => ({
+          ...rest,
+          skills: form.skills.join(', '),
+          ...(showStreetmas && streetmas ? { streetmas3_location: streetmas } : {}),
+        }))(form)),
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok) { setStatus('success'); setForm(initial) }
@@ -146,6 +158,28 @@ export default function VolunteerForm() {
         </div>
         {errors.availability && <p className="text-red-500 text-xs mt-2">{errors.availability}</p>}
       </div>
+
+      {/* Streetmas 3.0 location (only while the outreach is ahead) */}
+      {showStreetmas && (
+        <div className="rounded-2xl border border-brand-orange/30 bg-brand-orange/5 p-4 sm:p-5">
+          <label className="block text-sm font-semibold text-brand-navy mb-1">
+            🎄 Volunteering for Streetmas 3.0? <span className="text-gray-400 font-normal">(optional)</span>
+          </label>
+          <p className="text-xs text-gray-500 mb-3">Pick where you can join us so we can plan teams for each city.</p>
+          <div className="flex flex-wrap gap-2">
+            {STREETMAS_OPTIONS.map((opt) => (
+              <button type="button" key={opt}
+                onClick={() => setForm((f) => ({ ...f, streetmas: f.streetmas === opt ? '' : opt }))}
+                aria-pressed={form.streetmas === opt}
+                className={`px-4 py-2 rounded-full text-xs font-bold border transition-all duration-200 ${
+                  form.streetmas === opt ? 'bg-brand-orange border-brand-orange text-white shadow' : 'bg-white border-gray-200 text-gray-600 hover:border-brand-orange hover:text-brand-orange'
+                }`}>
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Message */}
       <div>

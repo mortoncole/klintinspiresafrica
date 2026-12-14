@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { isStreetmasLive } from './streetmas/streetmasConfig'
+import { isStreetmasVisible } from './streetmas/streetmasConfig'
 
 function StreetmasTag({ className = 'inline-flex', onClick }) {
   return (
@@ -29,7 +29,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const showStreetmas = isStreetmasLive()
+  const showStreetmas = isStreetmasVisible()
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-20 bg-white shadow-sm">
