@@ -47,8 +47,19 @@ export default {
           '0%': { transform: 'rotateX(90deg)', opacity: '0' },
           '100%': { transform: 'rotateX(0)', opacity: '1' },
         },
+        blob_drift: {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '33%': { transform: 'translate(40px, -30px) scale(1.1)' },
+          '66%': { transform: 'translate(-30px, 20px) scale(0.95)' },
+        },
+        glass_sheen: {
+          '0%': { transform: 'translateX(-120%) skewX(-20deg)' },
+          '60%, 100%': { transform: 'translateX(320%) skewX(-20deg)' },
+        },
       },
       animation: {
+        blob_drift: 'blob_drift 18s ease-in-out infinite',
+        glass_sheen: 'glass_sheen 7s ease-in-out infinite',
         marquee: 'marquee 45s linear infinite',
         float: 'float 6s ease-in-out infinite',
         snow_fall: 'snow_fall 12s linear infinite',

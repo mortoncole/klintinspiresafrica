@@ -215,20 +215,67 @@ export default function StreetmasSpotlight() {
       </div>
 
       {/* Journey marquee */}
-      <div className="relative border-t border-white/10 bg-black/20 py-6">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-white/70 mb-4">
-          The journey so far · 1.0 → 2.0 (1000+ lives) → <span className="text-brand-orange">3.0</span>
-        </p>
-        <div className="overflow-hidden">
-          <div className="flex w-max gap-4 motion-safe:animate-marquee hover:[animation-play-state:paused]">
-            {[...journey, ...journey].map((img, i) => (
-              <div key={i} className="relative h-36 w-56 flex-shrink-0 rounded-xl overflow-hidden" aria-hidden={i >= journey.length}>
-                <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover" />
-                <span className="absolute top-2 left-2 bg-brand-navy/80 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5">
-                  Streetmas {img.tag}
-                </span>
-              </div>
-            ))}
+      <div className="relative px-3 sm:px-6 lg:px-8 pb-14">
+        {/* Colour blobs the glass refracts */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-10 left-[8%] h-56 w-56 rounded-full bg-brand-orange/60 blur-3xl motion-safe:animate-blob_drift" />
+          <div className="absolute top-6 right-[10%] h-64 w-64 rounded-full bg-sky-400/40 blur-3xl motion-safe:animate-blob_drift [animation-delay:-6s]" />
+          <div className="absolute bottom-0 left-[45%] h-48 w-48 rounded-full bg-fuchsia-500/35 blur-3xl motion-safe:animate-blob_drift [animation-delay:-12s]" />
+        </div>
+
+        {/* Glass panel */}
+        <div
+          className="relative max-w-7xl mx-auto overflow-hidden rounded-[2rem] border border-white/25 bg-white/[0.08] backdrop-blur-2xl backdrop-saturate-150 py-7"
+          style={{
+            boxShadow:
+              'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.12), inset 0 0 40px rgba(255,255,255,0.06), 0 25px 60px -15px rgba(0,0,0,0.45)',
+          }}
+        >
+          {/* Specular highlight across the top */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
+          {/* Moving sheen */}
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/15 to-transparent motion-safe:animate-glass_sheen" />
+
+          <div className="relative flex justify-center mb-6 px-4">
+            <p
+              className="inline-flex flex-wrap justify-center items-center gap-x-2 gap-y-1 rounded-full border border-white/30 bg-black/20 backdrop-blur-xl px-5 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-white"
+              style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5)' }}
+            >
+              The journey so far
+              <span className="text-white/80">· 1.0 → 2.0 (1000+ lives) →</span>
+              <span className="rounded-full bg-brand-orange px-2 py-0.5 tracking-wider shadow">3.0</span>
+            </p>
+          </div>
+
+          <div
+            className="relative overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            }}
+          >
+            <div className="flex w-max gap-5 py-2 motion-safe:animate-marquee hover:[animation-play-state:paused]">
+              {[...journey, ...journey].map((img, i) => (
+                <div
+                  key={i}
+                  aria-hidden={i >= journey.length}
+                  className="group relative flex-shrink-0 rounded-2xl border border-white/30 bg-white/10 backdrop-blur-md p-1.5 transition-transform duration-500 hover:-translate-y-1.5 hover:scale-[1.03]"
+                  style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 30px -10px rgba(0,0,0,0.5)' }}
+                >
+                  <div className="relative h-36 w-56 overflow-hidden rounded-xl">
+                    <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    {/* Glass gloss on the photo */}
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-transparent opacity-70" />
+                  </div>
+                  <span
+                    className="absolute top-3 left-3 rounded-full border border-white/30 bg-black/35 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
+                    style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}
+                  >
+                    Streetmas {img.tag}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
