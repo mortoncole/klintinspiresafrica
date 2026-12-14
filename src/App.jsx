@@ -9,11 +9,15 @@ import GetInvolved from './pages/GetInvolved'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import CookieConsent from './components/CookieConsent'
+import StreetmasFloatingBar from './components/streetmas/StreetmasFloatingBar'
+import ScrollToHash from './components/streetmas/ScrollToHash'
 
 export default function App() {
   return (
     <BrowserRouter>
       <CookieConsent />
+      <StreetmasFloatingBar />
+      <ScrollToHash />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

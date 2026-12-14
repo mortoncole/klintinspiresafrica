@@ -82,10 +82,17 @@ export const projects = [
       'Food donation and gift outreach to street-connected youth in Cape Coast and Takoradi, December 2026 - feeding 500 beneficiaries during the festive season.',
     image: '/projects/streetmas3.jpg',
     fallback: 'from-gray-600 to-gray-900',
-    impact: '500+ Beneficiaries',
+    impact: '500 Children to Reach',
     year: '2026',
+    date: 'December 26–27, 2026',
     featured: true,
     upcoming: true,
+    activities: [
+      'Hot meals & drinks for 500 street-connected children',
+      'Encouragement & motivation talks',
+      'Christmas gifts & festive cheer',
+      'Cape Coast (Dec 26) · Takoradi (Dec 27)',
+    ],
   },
   {
     id: 2,

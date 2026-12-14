@@ -1,5 +1,22 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { isStreetmasLive } from './streetmas/streetmasConfig'
+
+function StreetmasTag({ className = 'inline-flex', onClick }) {
+  return (
+    <Link
+      to="/#streetmas"
+      onClick={onClick}
+      className={`items-center gap-2 rounded-full bg-brand-navy text-white text-xs font-black uppercase tracking-wider px-3 py-1.5 hover:bg-brand-orange transition-colors ${className}`}
+    >
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75 motion-safe:animate-ping" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-orange" />
+      </span>
+      Streetmas 3.0
+    </Link>
+  )
+}
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -12,6 +29,7 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const showStreetmas = isStreetmasLive()
 
   return (
     <nav className="absolute top-0 left-0 right-0 z-20 bg-white shadow-sm">
@@ -27,6 +45,7 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6">
+          {showStreetmas && <StreetmasTag className="hidden lg:inline-flex" />}
           {navLinks.map(({ label, to }) => (
             <NavLink
               key={label}
@@ -63,6 +82,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div className={`md:hidden overflow-hidden transition-all duration-300 ${open ? 'max-h-96' : 'max-h-0'}`}>
         <div className="flex flex-col px-4 pb-4 gap-3 bg-white border-t border-gray-100">
+          {showStreetmas && <StreetmasTag className="inline-flex self-start mt-3" onClick={() => setOpen(false)} />}
           {navLinks.map(({ label, to }) => (
             <NavLink
               key={label}

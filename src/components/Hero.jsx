@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { STREETMAS, isStreetmasLive, daysToGoLabel } from './streetmas/streetmasConfig'
+import useCountdown from './streetmas/useCountdown'
 
 const DURATION = 5000
-const AYLS_DURATION = 60000
+const FEATURE_DURATION = 60000
 
 const slides = [
   {
-    image: "/projects/streetmas3.jpg",
-    badge: "Outreach, December 2026",
+    image: "/gallery/streetmas2/1.jpg",
+    flyer: STREETMAS.flyer,
+    countdown: true,
+    badge: "Outreach · Dec 26–27, 2026",
     headline: "Streetmas 3.0",
     accent: "Feeding 500 Lives.",
     sub: "December 26 at Cape Coast and December 27 at Takoradi - feeding street children and families with food and encouragement during the festive season.",
     primary: { label: "Support the Mission", to: "/get-involved#donate" },
     secondary: { label: "Volunteer", to: "/get-involved#volunteer" },
+    tertiary: { label: "See the plan ↓", to: "/#streetmas" },
   },
   {
     image: "/THANK YOU.jpeg",
@@ -65,6 +70,8 @@ export default function Hero() {
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const intervalRef = useRef(null)
+  const cd = useCountdown(STREETMAS.startsAt)
+  const streetmasLive = isStreetmasLive(cd.now)
 
   const goTo = (i) => setCurrent(i)
   const prev = () => setCurrent((c) => (c - 1 + slides.length) % slides.length)
@@ -72,7 +79,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (paused) return
-    const duration = current === 0 ? AYLS_DURATION : DURATION
+    const duration = current === 0 ? FEATURE_DURATION : DURATION
     intervalRef.current = setInterval(() => {
       setCurrent((c) => (c + 1) % slides.length)
     }, duration)
@@ -91,9 +98,7 @@ export default function Hero() {
       {slides.map((s, i) => (
         <div
           key={i}
-          className={`absolute inset-0 bg-center bg-brand-navy transition-opacity duration-1000 ${
-            i === 0 ? 'max-lg:bg-cover lg:bg-contain' : 'bg-cover'
-          } ${
+          className={`absolute inset-0 bg-center bg-cover bg-brand-navy transition-opacity duration-1000 ${
             i === current ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ backgroundImage: `url('${s.image}')` }}
@@ -112,11 +117,23 @@ export default function Hero() {
       {/* Slide content — key forces re-mount → restarts animation */}
       <div className="relative z-10 flex flex-col justify-center flex-1 pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-24 md:py-36">
-          <div key={current} className="max-w-2xl animate-slide_up">
+          <div key={current} className="flex items-center gap-12">
+          <div className="max-w-2xl animate-slide_up">
             {/* Badge */}
-            <span className="inline-block text-brand-orange text-xs font-bold uppercase tracking-widest mb-5 border border-brand-orange/50 rounded-full px-4 py-1">
-              {slide.badge}
-            </span>
+            <div className="flex flex-wrap items-center gap-2 mb-5">
+              <span className="inline-block text-brand-orange text-xs font-bold uppercase tracking-widest border border-brand-orange/50 rounded-full px-4 py-1">
+                {slide.badge}
+              </span>
+              {slide.countdown && streetmasLive && (
+                <span className="inline-flex items-center gap-2 bg-brand-orange text-white text-xs font-black uppercase tracking-widest rounded-full px-4 py-1 shadow-lg">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 motion-safe:animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                  </span>
+                  {daysToGoLabel(cd)}
+                </span>
+              )}
+            </div>
 
             {/* Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold italic leading-tight text-white drop-shadow-lg mb-4">
@@ -160,7 +177,31 @@ export default function Hero() {
                   {slide.secondary.label}
                 </Link>
               )}
+              {slide.tertiary && streetmasLive && (
+                <Link
+                  to={slide.tertiary.to}
+                  className="px-4 py-3 text-white/80 hover:text-brand-orange font-bold text-sm sm:text-base uppercase tracking-wide underline underline-offset-4 decoration-brand-orange transition-colors duration-200"
+                >
+                  {slide.tertiary.label}
+                </Link>
+              )}
             </div>
+          </div>
+
+          {/* Flyer card (desktop only; the spotlight section shows it on mobile) */}
+          {slide.flyer && (
+            <Link
+              to="/#streetmas"
+              aria-label="See Streetmas 3.0 details"
+              className="hidden lg:block flex-shrink-0 ml-auto w-[340px] xl:w-[380px] animate-slide_up"
+            >
+              <img
+                src={slide.flyer}
+                alt="Streetmas 3.0 flyer"
+                className="rounded-3xl shadow-2xl ring-4 ring-white/90 rotate-3 hover:rotate-0 hover:scale-[1.03] transition-transform duration-500 motion-safe:animate-float"
+              />
+            </Link>
+          )}
           </div>
         </div>
       </div>
@@ -219,7 +260,7 @@ export default function Hero() {
               paused
                 ? { width: '0%' }
                 : {
-                    animation: `hero_progress ${current === 0 ? AYLS_DURATION : DURATION}ms linear forwards`,
+                    animation: `hero_progress ${current === 0 ? FEATURE_DURATION : DURATION}ms linear forwards`,
                   }
             }
           />

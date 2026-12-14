@@ -1,0 +1,257 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { STREETMAS, isStreetmasLive } from './streetmasConfig'
+import useCountdown from './useCountdown'
+
+const journey = [
+  ...[1, 2, 3, 4, 5].map((n) => ({ src: `/gallery/streetmas1/${n}.jpg`, tag: '1.0 · 2024' })),
+  ...[1, 2, 3, 4, 5].map((n) => ({ src: `/gallery/streetmas2/${n}.jpg`, tag: '2.0 · 2025' })),
+]
+
+const flakes = Array.from({ length: 18 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  delay: `${(i * 1.3) % 12}s`,
+  duration: `${10 + (i % 5) * 2}s`,
+  size: 8 + (i % 4) * 4,
+}))
+
+function Tile({ value, label }) {
+  const v = String(value).padStart(2, '0')
+  return (
+    <div className="flex flex-col items-center" style={{ perspective: 400 }}>
+      <div
+        key={v}
+        className="w-16 h-20 sm:w-24 sm:h-28 rounded-2xl bg-white text-brand-navy shadow-2xl flex items-center justify-center text-3xl sm:text-5xl font-black tabular-nums motion-safe:animate-flip"
+      >
+        {v}
+      </div>
+      <span className="mt-2 text-white/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest">{label}</span>
+    </div>
+  )
+}
+
+export default function StreetmasSpotlight() {
+  const cd = useCountdown(STREETMAS.startsAt)
+  const [lightbox, setLightbox] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e) => e.key === 'Escape' && setLightbox(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [lightbox])
+
+  if (!isStreetmasLive(cd.now)) return null
+
+  const waHref = `https://wa.me/?text=${encodeURIComponent(`${STREETMAS.shareText} ${STREETMAS.url}`)}`
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(STREETMAS.url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard blocked: ignore */
+    }
+  }
+
+  return (
+    <section
+      id="streetmas"
+      className="relative overflow-hidden scroll-mt-24 bg-gradient-to-br from-brand-navy via-[#1e2a5a] to-brand-orange-dark text-white"
+    >
+      {/* Falling snow */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden motion-safe:block">
+        {flakes.map((f, i) => (
+          <span
+            key={i}
+            className="absolute top-0 text-white/40 animate-snow_fall"
+            style={{ left: f.left, animationDelay: f.delay, animationDuration: f.duration, fontSize: f.size }}
+          >
+            ❄
+          </span>
+        ))}
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div className="grid lg:grid-cols-[1.25fr_1fr] gap-14 items-center">
+          {/* ── Left ── */}
+          <div>
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur rounded-full px-4 py-1.5 mb-6">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-orange" />
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest">
+                {cd.done ? 'Happening now' : 'Coming this Christmas'}
+              </span>
+            </div>
+
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95] tracking-tight">
+              STREET<span className="text-brand-orange">MAS</span>{' '}
+              <span className="inline-block bg-brand-orange text-white rounded-2xl px-3 py-1 text-4xl sm:text-5xl align-middle -rotate-3 shadow-lg">
+                3.0
+              </span>
+            </h2>
+            <p className="mt-4 text-lg sm:text-xl font-semibold text-white/90">{STREETMAS.tagline}</p>
+
+            {/* Countdown */}
+            <div className="mt-10">
+              {cd.done ? (
+                <p className="text-3xl sm:text-4xl font-black text-brand-orange">We're on the streets right now! 🎄</p>
+              ) : (
+                <>
+                  <div className="flex gap-3 sm:gap-4">
+                    <Tile value={cd.days} label="Days" />
+                    <Tile value={cd.hours} label="Hrs" />
+                    <Tile value={cd.minutes} label="Mins" />
+                    <Tile value={cd.seconds} label="Secs" />
+                  </div>
+                  <p className="mt-4 text-sm font-bold uppercase tracking-widest text-white/70">until we hit the streets</p>
+                </>
+              )}
+            </div>
+
+            {/* Stops */}
+            <div className="mt-10 grid sm:grid-cols-2 gap-4 max-w-xl">
+              {STREETMAS.stops.map((s) => (
+                <div key={s.city} className="flex items-center gap-4 bg-white/10 border border-white/15 backdrop-blur rounded-2xl p-4 hover:bg-white/15 transition-colors">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-white text-brand-navy flex flex-col items-center justify-center leading-none shadow">
+                    <span className="text-[10px] font-bold uppercase text-brand-orange">{s.day}</span>
+                    <span className="text-lg font-black">{s.date.split(' ')[1]}</span>
+                    <span className="text-[10px] font-bold uppercase">Dec</span>
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-widest text-white/60 font-bold">📍 Location</p>
+                    <p className="text-xl font-extrabold">{s.city}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Goal */}
+            <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-4">
+              <div>
+                <p className="text-6xl sm:text-7xl font-black text-brand-orange leading-none">{STREETMAS.goal}</p>
+                <p className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">street-connected children</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {STREETMAS.gives.map((g) => (
+                  <span key={g.label} className="bg-white text-brand-navy text-xs sm:text-sm font-bold rounded-full px-3 py-1.5 shadow">
+                    {g.icon ? `${g.icon} ` : ''}{g.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                to="/get-involved#donate"
+                className="px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-black uppercase tracking-wide shadow-xl motion-safe:animate-pulse_cta"
+              >
+                Donate a Meal
+              </Link>
+              <Link
+                to="/get-involved#volunteer"
+                className="px-8 py-4 rounded-full bg-white text-brand-navy hover:bg-white/90 font-black uppercase tracking-wide shadow-xl transition-colors"
+              >
+                Volunteer
+              </Link>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold uppercase tracking-wide shadow-xl transition-colors inline-flex items-center gap-2"
+              >
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden>
+                  <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z" />
+                </svg>
+                Share
+              </a>
+              <button
+                type="button"
+                onClick={copyLink}
+                className="px-6 py-4 rounded-full border-2 border-white/40 hover:border-white text-white font-bold uppercase tracking-wide transition-colors"
+              >
+                {copied ? 'Link copied ✓' : 'Copy link'}
+              </button>
+            </div>
+
+            {/* Sponsors */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span className="bg-brand-orange/90 text-white font-bold rounded-full px-3 py-1 text-xs uppercase tracking-wider">
+                Partnerships & sponsorships
+              </span>
+              {STREETMAS.sponsorPhones.map((p) => (
+                <a key={p} href={`tel:${p}`} className="font-extrabold tracking-wide hover:text-brand-orange transition-colors">
+                  {p}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Right: flyer ── */}
+          <div className="flex justify-center lg:justify-end">
+            <button
+              type="button"
+              onClick={() => setLightbox(true)}
+              aria-label="View the Streetmas 3.0 flyer full size"
+              className="group relative w-full max-w-sm motion-safe:animate-float"
+            >
+              <div className="absolute -inset-3 rounded-3xl bg-brand-orange/40 blur-2xl" />
+              <img
+                src={STREETMAS.flyer}
+                alt="Streetmas 3.0 flyer: December 26 Cape Coast, December 27 Takoradi"
+                className="relative rounded-3xl shadow-2xl ring-4 ring-white rotate-3 group-hover:rotate-0 group-hover:scale-[1.02] transition-transform duration-500"
+              />
+              <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white text-brand-navy text-xs font-bold uppercase tracking-wider rounded-full px-4 py-2 shadow-lg">
+                Tap to view flyer
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Journey marquee */}
+      <div className="relative border-t border-white/10 bg-black/20 py-6">
+        <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-white/70 mb-4">
+          The journey so far · 1.0 → 2.0 (1000+ lives) → <span className="text-brand-orange">3.0</span>
+        </p>
+        <div className="overflow-hidden">
+          <div className="flex w-max gap-4 motion-safe:animate-marquee hover:[animation-play-state:paused]">
+            {[...journey, ...journey].map((img, i) => (
+              <div key={i} className="relative h-36 w-56 flex-shrink-0 rounded-xl overflow-hidden" aria-hidden={i >= journey.length}>
+                <img src={img.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <span className="absolute top-2 left-2 bg-brand-navy/80 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5">
+                  Streetmas {img.tag}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Streetmas 3.0 flyer"
+          className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setLightbox(false)}
+        >
+          <img src={STREETMAS.flyer} alt="Streetmas 3.0 flyer" className="max-h-[92vh] max-w-full rounded-xl shadow-2xl" />
+          <button
+            type="button"
+            aria-label="Close"
+            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-brand-navy text-xl font-bold"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
