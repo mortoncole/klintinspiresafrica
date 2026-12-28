@@ -9,15 +9,14 @@ const FEATURE_DURATION = 60000
 const slides = [
   {
     image: "/gallery/streetmas2/1.jpg",
-    flyer: STREETMAS.flyer,
+    flyer: STREETMAS.thanksFlyer,
     countdown: true,
-    badge: "Outreach · Dec 26–27, 2026",
+    badge: "Outreach, December 2026",
     headline: "Streetmas 3.0",
-    accent: "Feeding 500 Lives.",
-    sub: "December 26 at Cape Coast and December 27 at Takoradi - feeding street children and families with food and encouragement during the festive season.",
-    primary: { label: "Support the Mission", to: "/get-involved#donate" },
-    secondary: { label: "Volunteer", to: "/get-involved#volunteer" },
-    tertiary: { label: "See the plan ↓", to: "/#streetmas" },
+    accent: "Thank You.",
+    sub: "About 250 meals shared with people living on the streets of Cape Coast. Thank you to every sponsor, partner and volunteer who turned compassion into action.",
+    primary: { label: "See the Recap", to: "/#streetmas" },
+    secondary: { label: "Support Us", to: "/get-involved#donate" },
   },
   {
     image: "/THANK YOU.jpeg",
@@ -177,14 +176,6 @@ export default function Hero() {
                   {slide.secondary.label}
                 </Link>
               )}
-              {slide.tertiary && streetmasLive && (
-                <Link
-                  to={slide.tertiary.to}
-                  className="px-4 py-3 text-white/80 hover:text-brand-orange font-bold text-sm sm:text-base uppercase tracking-wide underline underline-offset-4 decoration-brand-orange transition-colors duration-200"
-                >
-                  {slide.tertiary.label}
-                </Link>
-              )}
             </div>
           </div>
 
@@ -197,7 +188,7 @@ export default function Hero() {
             >
               <img
                 src={slide.flyer}
-                alt="Streetmas 3.0 flyer"
+                alt="Streetmas 3.0 Cape Coast Edition thank-you flyer"
                 className="rounded-3xl shadow-2xl ring-4 ring-white/90 rotate-3 hover:rotate-0 hover:scale-[1.03] transition-transform duration-500 motion-safe:animate-float"
               />
             </Link>

@@ -52,7 +52,7 @@ export default function StreetmasFloatingBar() {
           <p className="text-sm font-black truncate">
             Streetmas 3.0 <span className="text-brand-orange">· {daysToGoLabel(cd)}</span>
           </p>
-          <p className="text-[11px] text-white/70 truncate">Feeding 500 children · Cape Coast & Takoradi</p>
+          <p className="text-[11px] text-white/70 truncate">Feeding 500 children · Cape Coast</p>
         </Link>
         <Link
           to="/get-involved#donate"

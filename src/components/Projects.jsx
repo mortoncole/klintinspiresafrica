@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom'
 
 const projects = [
-  // Streetmas 3.0 - upcoming December 2026 edition
+  // Streetmas 3.0 - December 2026, Cape Coast edition
   {
     id: 11,
     title: 'Streetmas 3.0 Outreach',
-    description: 'Food donation and gift outreach to street-connected youth in Cape Coast and Takoradi, December 2026 - feeding 500 beneficiaries during the festive season.',
-    image: '/projects/streetmas3.jpg',
+    description: 'Christmas food outreach to people living on the streets of Cape Coast, December 2026. About 250 meals shared, thanks to our sponsors and partners.',
+    image: '/projects/streetmas3-thanks.jpg',
     fallback: 'from-gray-700 to-gray-900',
-    badge: 'Upcoming · Dec 26–27',
-    to: '/#streetmas',
-    cta: 'Get Involved',
+    badge: 'Completed · Dec 2026',
+    // The flyer is full of text, so it needs a solid backdrop behind the title.
+    overlay: 'from-brand-navy from-45% via-brand-navy/90 via-55% to-transparent to-70%',
   },
   {
     id: 1,
@@ -56,13 +56,13 @@ function ProjectCard({ project }) {
       />
 
       {project.badge && (
-        <span className="absolute top-4 left-4 z-10 bg-brand-orange text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-lg motion-safe:animate-pulse">
+        <span className="absolute top-4 left-4 z-10 bg-brand-orange text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
           {project.badge}
         </span>
       )}
 
       {/* Bottom gradient overlay for text */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+      <div className={`absolute inset-0 bg-gradient-to-t ${project.overlay ?? 'from-black/80 via-black/30 to-transparent'}`} />
 
       {/* Text content */}
       <div className="absolute bottom-0 left-0 right-0 p-5">

@@ -45,6 +45,10 @@ export default function StreetmasSpotlight() {
   const phase = getStreetmasPhase(cd.now)
   if (phase === 'over') return null
   const thanks = phase === 'thanks'
+  const flyer = thanks ? STREETMAS.thanksFlyer : STREETMAS.flyer
+  const flyerAlt = thanks
+    ? 'Streetmas 3.0 Cape Coast Edition: thank you to all our sponsors and partners'
+    : 'Streetmas 3.0 flyer'
 
   const waHref = `https://wa.me/?text=${encodeURIComponent(`${STREETMAS.shareText} ${STREETMAS.url}`)}`
 
@@ -104,8 +108,8 @@ export default function StreetmasSpotlight() {
                 <div className="max-w-xl">
                   <p className="text-3xl sm:text-4xl font-black text-brand-orange">Thank you for making Streetmas 3.0 happen! 🎄</p>
                   <p className="mt-3 text-white/85 text-base sm:text-lg leading-relaxed">
-                    To every donor, volunteer, sponsor and everyone who shared: you took love to the streets of
-                    Cape Coast and Takoradi this Christmas. Photos from the outreach are on their way to the gallery.
+                    To all our sponsors, partners, donors and volunteers: because of your generosity, people living on
+                    the streets of Cape Coast received not only a meal, but a reminder that they are seen and cared for.
                   </p>
                 </div>
               ) : phase === 'live' ? (
@@ -167,11 +171,12 @@ export default function StreetmasSpotlight() {
             {/* Goal */}
             <div className="mt-10 flex flex-wrap items-end gap-x-6 gap-y-4">
               <div>
+                {thanks && <p className="text-sm font-bold uppercase tracking-widest text-white/80 mb-1">About</p>}
                 <p className="text-6xl sm:text-7xl font-black text-brand-orange leading-none">
-                  {thanks && STREETMAS.childrenFed ? `${STREETMAS.childrenFed}+` : STREETMAS.goal}
+                  {thanks ? STREETMAS.mealsShared : STREETMAS.goal}
                 </p>
                 <p className="text-sm font-bold uppercase tracking-widest text-white/80 mt-1">
-                  {thanks && STREETMAS.childrenFed ? 'children reached' : 'street-connected children'}
+                  {thanks ? 'meals shared in Cape Coast' : 'street-connected children'}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -213,7 +218,7 @@ export default function StreetmasSpotlight() {
                   to="/gallery"
                   className="px-8 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-black uppercase tracking-wide shadow-xl transition-colors"
                 >
-                  See the Photos
+                  Visit the Gallery
                 </Link>
               ) : (
                 <Link
@@ -305,8 +310,8 @@ export default function StreetmasSpotlight() {
             >
               <div className="absolute -inset-3 rounded-3xl bg-brand-orange/40 blur-2xl" />
               <img
-                src={STREETMAS.flyer}
-                alt="Streetmas 3.0 flyer: December 26 Cape Coast, December 27 Takoradi"
+                src={flyer}
+                alt={flyerAlt}
                 className="relative rounded-3xl shadow-2xl ring-4 ring-white rotate-3 group-hover:rotate-0 group-hover:scale-[1.02] transition-transform duration-500"
               />
               <span className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white text-brand-navy text-xs font-bold uppercase tracking-wider rounded-full px-4 py-2 shadow-lg">
@@ -392,7 +397,7 @@ export default function StreetmasSpotlight() {
           className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4"
           onClick={() => setLightbox(false)}
         >
-          <img src={STREETMAS.flyer} alt="Streetmas 3.0 flyer" className="max-h-[92vh] max-w-full rounded-xl shadow-2xl" />
+          <img src={flyer} alt={flyerAlt} className="max-h-[92vh] max-w-full rounded-xl shadow-2xl" />
           <button
             type="button"
             aria-label="Close"

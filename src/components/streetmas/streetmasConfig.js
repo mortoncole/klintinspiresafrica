@@ -14,9 +14,9 @@ export const STREETMAS = {
   startsAt: new Date('2026-12-26T08:00:00Z'),
   endsAt: new Date('2026-12-28T00:00:00Z'),
   thanksUntil: new Date('2027-01-31T00:00:00Z'),
+  // Takoradi (Dec 27) was planned but could not go ahead.
   stops: [
     { city: 'Cape Coast', day: 'Sat', date: 'Dec 26', iso: '2026-12-26' },
-    { city: 'Takoradi', day: 'Sun', date: 'Dec 27', iso: '2026-12-27' },
   ],
   gives: [
     { label: 'Hot meals & drinks' },
@@ -31,12 +31,13 @@ export const STREETMAS = {
   // Confirmed sponsors. The strip stays hidden while this is empty.
   // e.g. { name: 'Jachin Foods', logo: '/sponsors/jachin.png', url: 'https://…' } (logo and url optional)
   sponsors: [],
-  // Fill in after the outreach; the thank-you recap shows it when set.
-  childrenFed: null,
+  // Result (approximate); shown in the thank-you recap instead of the goal.
+  mealsShared: 250,
   flyer: '/projects/streetmas3.jpg',
+  thanksFlyer: '/projects/streetmas3-thanks.jpg',
   url: 'https://klintinspiresafrica.com/#streetmas',
   shareText:
-    'This Christmas, Klint Inspires Africa is taking love to the streets! Streetmas 3.0 feeds 500 street-connected children: Dec 26 Cape Coast and Dec 27 Takoradi. Support, volunteer or share:',
+    'This Christmas, Klint Inspires Africa is taking love to the streets! Streetmas 3.0 feeds 500 street-connected children: Dec 26 in Cape Coast. Support, volunteer or share:',
 }
 
 export function getStreetmasPhase(now = Date.now()) {

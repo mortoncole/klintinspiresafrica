@@ -19,13 +19,13 @@ export const albums = [
   {
     id: 7,
     title: 'Streetmas 3.0',
-    subtitle: 'Coming soon · Cape Coast & Takoradi 2026',
+    subtitle: 'Cape Coast Edition, 2026',
     category: 'Streetmas',
     year: '2026',
     fallback: 'from-gray-600 to-gray-900',
-    // Replace with real photos in /gallery/streetmas3/ after the outreach.
+    // Add the outreach photos in /gallery/streetmas3/ when they are ready.
     images: [
-      { src: '/projects/streetmas3.jpg', caption: 'Coming Dec 26–27, 2026' },
+      { src: '/projects/streetmas3-thanks.jpg', caption: 'Thank You to Our Sponsors & Partners' },
     ],
   },
   {
